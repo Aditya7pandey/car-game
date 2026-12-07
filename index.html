@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d1b2a">
+<title>Sunset Drive — Big Sur</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/",
+  "cannon-es": "https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js"
+} }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<!-- ============ TITLE ============ -->
+<div id="title" class="screen">
+  <div class="logo"><span>SUNSET</span><b>DRIVE</b></div>
+  <div class="tag">open world racing · <span id="placeName">Big Sur</span></div>
+  <div id="loading">Loading…</div>
+  <button id="startBtn" class="big hidden">TAP TO DRIVE</button>
+  <div class="hint">Desktop: WASD / arrows · Space drift · Shift nitro · C camera · R reset · E start event · T +1 hour · Esc menu<br>Gamepad supported · Phone: play in landscape<br><small>Real terrain &amp; imagery: USGS · Roads: © OpenStreetMap contributors · Sky: Poly Haven</small></div>
+</div>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <canvas id="minimap" width="200" height="200"></canvas>
+  <div id="topright">
+    <div id="clock" class="pill">☀️ 07:30</div>
+    <div id="credits">CR 0</div>
+    <button class="ico" id="camBtn" title="Camera">🎥</button>
+    <button class="ico" id="resetBtn" title="Reset car">↺</button>
+    <button class="ico" id="pauseBtn" title="Menu">☰</button>
+  </div>
+  <div id="raceinfo" class="hidden"></div>
+  <div id="cpArrow" class="hidden">▲</div>
+  <div id="chain" class="hidden"></div>
+  <div id="pops"></div>
+  <div id="attrib">© OpenStreetMap contributors · USGS</div>
+  <div id="countdown" class="hidden"></div>
+  <div id="prompt" class="hidden"></div>
+  <div id="speedo">
+    <svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle id="rpmArc" cx="60" cy="60" r="52"/></svg>
+    <div id="spd">0</div><div id="unit">KM/H</div><div id="gear">N</div>
+    <div id="nosbar"><i></i></div>
+  </div>
+
+  <!-- touch controls -->
+  <div id="touch" class="hidden">
+    <div id="steerPad"><div id="knob"></div><span class="l">◀</span><span class="r">▶</span></div>
+    <div id="pedals">
+      <button id="tDrift" class="tb">DRIFT</button>
+      <button id="tNos" class="tb nos">NOS</button>
+      <button id="tBrake" class="tb brake">BRAKE</button>
+      <button id="tGas" class="tb gas">GAS</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAUSE MENU ============ -->
+<div id="menu" class="screen panel hidden">
+  <h2>PAUSED</h2>
+  <div class="cols">
+    <div class="col">
+      <button id="mResume" class="big">RESUME</button>
+      <button id="mGarage">GARAGE</button>
+      <button id="mHub">FAST TRAVEL: FESTIVAL HUB</button>
+      <button id="mQuit" class="hidden">QUIT EVENT</button>
+      <button id="mRestart" class="hidden">RESTART EVENT</button>
+    </div>
+    <div class="col">
+      <h3>EVENTS</h3>
+      <div id="eventList"></div>
+      <h3>SETTINGS</h3>
+      <label><input type="checkbox" id="sSound"> Sound</label>
+      <label><input type="checkbox" id="sTilt"> Tilt steering (phone)</label>
+      <label>Time of day <select id="sTime"><option value="auto">Real cycle (16 min day)</option><option value="morning">Morning</option><option value="noon">Noon</option><option value="evening">Sunset</option><option value="night">Night</option></select></label>
+      <label>Graphics <select id="sQuality"><option value="high">High</option><option value="low">Performance</option></select></label>
+      <h3>CREDITS</h3>
+      <ul id="creditsList" class="credits"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GARAGE ============ -->
+<div id="garage" class="hidden">
+  <div class="gtop"><h2>GARAGE</h2><div id="gCredits"></div></div>
+  <div id="carList"></div>
+  <div id="gside">
+    <div id="gName"></div><div id="gClass"></div>
+    <div id="gStats"></div>
+    <div id="colors"></div>
+    <button id="gAction" class="big">DRIVE</button>
+  </div>
+</div>
+
+<!-- ============ RESULTS ============ -->
+<div id="results" class="screen panel hidden">
+  <h2 id="rTitle">FINISHED</h2>
+  <div id="rBody"></div>
+  <div class="row"><button id="rRestart">RESTART</button><button id="rContinue" class="big">CONTINUE</button></div>
+</div>
+
+<div id="rotate" class="hidden">↻ Rotate your phone to landscape</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
