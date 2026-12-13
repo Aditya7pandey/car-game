@@ -18,4 +18,4 @@ Keep this file, and the in-game credits (Menu → Credits), whenever you publish
 
 **Changes made to the car model:** Khronos logos were removed (the licence plate and steering-wheel emblem were deleted and the tyre-sidewall logo textures were blanked), and the model was compressed (meshopt + WebP). The Khronos logos are trademarks and are not part of the CC BY licence.
 
-**Real car brands:** no manufacturer names, logos or designs are used. Real brands (Ferrari, Porsche, BMW…) are trademarks and need a licence from the manufacturer to appear in a published game.
+**Real car brands (PRIVATE USE ONLY):** `cars/real/` holds models of real cars: Porsche 911 Carrera 4S by Lionsharp Studios (Sketchfab, CC BY 4.0), Ferrari 458 Italia by vicent091036 (Sketchfab, CC BY 4.0, from the three.js examples) and a Dodge Challenger from Sketchfab (via github.com/HoanghoDev/3dmodel, licence not stated). Porsche, Ferrari and Dodge names and car designs are trademarks of their owners, and the models' CC licences don't cover them. Remove `cars/real/` and the matching `CARS` entries before publishing the game anywhere.

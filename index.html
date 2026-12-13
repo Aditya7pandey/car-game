@@ -25,13 +25,14 @@
   <div class="tag">open world racing · <span id="placeName">Big Sur</span></div>
   <div id="loading">Loading…</div>
   <button id="startBtn" class="big hidden">TAP TO DRIVE</button>
-  <div class="hint">Desktop: WASD / arrows · Space drift · Shift nitro · C camera · R reset · E start event · T +1 hour · Esc menu<br>Gamepad supported · Phone: play in landscape<br><small>Real terrain &amp; imagery: USGS · Roads: © OpenStreetMap contributors · Sky: Poly Haven</small></div>
+  <div class="hint">Desktop: WASD / arrows · S/↓ brake · Space handbrake/drift · Shift nitro · X/Z shift up/down (manual) · C camera · R reset · E start event · T +1 hour · F show FPS · Esc menu · mouse BRAKE/DRIFT pedals also work<br>Gamepad supported · Phone: play in landscape<br><small>Real terrain &amp; imagery: USGS · Roads: © OpenStreetMap contributors · Sky: Poly Haven</small></div>
 </div>
 
 <!-- ============ HUD ============ -->
 <div id="hud" class="hidden">
   <canvas id="minimap" width="200" height="200"></canvas>
   <div id="topright">
+    <button id="onlinePill" class="hidden" title="Online players"><i></i><span>0</span> online</button>
     <div id="clock" class="pill">☀️ 07:30</div>
     <div id="credits">CR 0</div>
     <button class="ico" id="camBtn" title="Camera">🎥</button>
@@ -39,9 +40,11 @@
     <button class="ico" id="pauseBtn" title="Menu">☰</button>
   </div>
   <div id="raceinfo" class="hidden"></div>
+  <div id="lobbyBar" class="hidden"></div>
   <div id="cpArrow" class="hidden">▲</div>
   <div id="chain" class="hidden"></div>
   <div id="pops"></div>
+  <div id="fps" class="hidden">– FPS</div>
   <div id="attrib">© OpenStreetMap contributors · USGS</div>
   <div id="countdown" class="hidden"></div>
   <div id="prompt" class="hidden"></div>
@@ -49,6 +52,13 @@
     <svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle id="rpmArc" cx="60" cy="60" r="52"/></svg>
     <div id="spd">0</div><div id="unit">KM/H</div><div id="gear">N</div>
     <div id="nosbar"><i></i></div>
+    <div id="aids"><i id="tcsI">TCS</i><i id="absI">ABS</i></div>
+  </div>
+
+  <!-- desktop brake / handbrake (hold with the mouse) -->
+  <div id="hudPedals">
+    <button id="hudDrift" class="hudPedal drift" title="Handbrake / drift (Space)">DRIFT<small>SPACE</small></button>
+    <button id="hudBrake" class="hudPedal brake" title="Brake (S / ↓)">BRAKE<small>S / ↓</small></button>
   </div>
 
   <!-- touch controls -->
@@ -75,11 +85,22 @@
       <button id="mRestart" class="hidden">RESTART EVENT</button>
     </div>
     <div class="col">
+      <h3>ONLINE <span id="netStatus"></span></h3>
+      <div id="onlineBox">
+        <label>Your name <input id="sName" maxlength="18"></label>
+        <div id="myLobby"></div>
+        <div id="lobbyList"></div>
+        <div id="playerList"></div>
+      </div>
       <h3>EVENTS</h3>
       <div id="eventList"></div>
       <h3>SETTINGS</h3>
       <label><input type="checkbox" id="sSound"> Sound</label>
       <label><input type="checkbox" id="sTilt"> Tilt steering (phone)</label>
+      <label>Handling <select id="sDriving"><option value="standard">Standard (assisted)</option><option value="sim">Simulation</option></select></label>
+      <label>Gearbox <select id="sGearbox"><option value="auto">Automatic</option><option value="manual">Manual (X / Z)</option></select></label>
+      <label><input type="checkbox" id="sAbs"> ABS</label>
+      <label><input type="checkbox" id="sTcs"> Traction control</label>
       <label>Time of day <select id="sTime"><option value="auto">Real cycle (16 min day)</option><option value="morning">Morning</option><option value="noon">Noon</option><option value="evening">Sunset</option><option value="night">Night</option></select></label>
       <label>Graphics <select id="sQuality"><option value="high">High</option><option value="low">Performance</option></select></label>
       <h3>CREDITS</h3>

@@ -1,0 +1,7 @@
+{
+  "name": "sunset-drive",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server.js", "test": "node tools/net_test.mjs", "test:browser": "node tools/browser_smoke.mjs" },
+  "dependencies": { "ws": "^8.18.0" }
+}
